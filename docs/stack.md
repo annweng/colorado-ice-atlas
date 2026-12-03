@@ -99,9 +99,9 @@ Production GitHub Pages does not run this API. The browser loads snapshot files 
 
 | Piece | Role |
 | --- | --- |
-| `.github/workflows/daily.yml` | Cron `20 12 * * *` UTC (05:20 America/Denver): ingest, model, commit snapshots to `main` |
-| `.github/workflows/deploy.yml` | Build Vite with `GITHUB_PAGES=true` and publish to GitHub Pages |
-| `.github/workflows/ci.yml` | `ruff` + `pytest`, frontend production build, `terraform fmt` / `validate` |
+| `.github/workflows/daily.yml` | Cron `20 12 * * *` UTC (05:20 America/Denver): ingest, model, commit snapshots, then call Pages deploy |
+| `.github/workflows/deploy.yml` | Build Vite with `GITHUB_PAGES=true` and publish to GitHub Pages (also reusable from the daily job) |
+| `.github/workflows/ci.yml` | `ruff` + `pytest`, frontend production build, `terraform fmt` / `validate` — does not publish |
 | `docker-compose.yml` | PostGIS, API, Vite frontend; pipeline as an optional profile |
 | `infrastructure/terraform/` | Optional Cloudflare Pages/R2 and future GCP/AWS modules; **not applied** for the live site |
 

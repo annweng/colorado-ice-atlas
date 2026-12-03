@@ -1,6 +1,11 @@
 name: Deploy GitHub Pages
 
+# Called by the daily pipeline after it commits snapshots. Also runs on
+# frontend pushes and manual dispatch. Bot commits that use GITHUB_TOKEN
+# do not trigger other workflows on their own, so Pages must be invoked
+# from the same pipeline (workflow_call) rather than from that push.
 on:
+  workflow_call:
   workflow_dispatch:
   push:
     branches: [main]
@@ -22,6 +27,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Always build the current default branch, including a snapshot
+          # commit the daily job just pushed. github.sha on workflow_call is
+          # the commit the pipeline started from, which is one behind.
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

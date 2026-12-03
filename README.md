@@ -58,7 +58,7 @@ Operational inventory: Colorado OIT NHD Waterbodies (USGS NHDPlus), 7,132 polygo
 
 ## Costs
 
-Public map: [https://annweng.github.io/colorado-ice-atlas/](https://annweng.github.io/colorado-ice-atlas/). The daily ice pipeline commits snapshots to `main`, then GitHub Pages rebuilds. v1 targets **$0/month**. See `docs/cloud_costs.md` and `docs/deployment.md`.
+Public map: [https://annweng.github.io/colorado-ice-atlas/](https://annweng.github.io/colorado-ice-atlas/). Each morning the daily pipeline writes snapshots to `main` and then deploys GitHub Pages. The site is not live-updating; a refresh only reloads the last published build. v1 targets **$0/month**. See `docs/cloud_costs.md` and `docs/deployment.md`.
 
 ## Repository layout
 
